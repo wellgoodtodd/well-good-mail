@@ -399,15 +399,14 @@ function MovingChecklist({ configured, onAdd }: { configured: boolean; onAdd: (e
         <span className="move-num" aria-hidden>{configured ? <Icon name="check" size={13} /> : 1}</span>
         <div className="move-body">
           <strong>Restore your Google key</strong>
-          <span>{configured ? (restored ? 'Restored from your backup.' : 'Your Google key is already on this computer.') : 'On your old computer: Settings › Storage › Back up my keys. Then choose that file here. Microsoft, iCloud and other email need no key.'}</span>
+          <span>{configured ? (restored ? 'Restored from your backup.' : 'Your Google key is already on this computer. If Google says it does not recognise the secret, it may be an old one: replace it below.') : 'On your old computer: Settings › Storage › Back up my keys. Then choose that file here. Microsoft, iCloud and other email need no key.'}</span>
           {error && <span className="status-bad" role="alert">{error}</span>}
-          {!configured && (
-            <div className="move-actions">
-              <button className="btn" onClick={() => file.current?.click()}>Choose backup file</button>
-              <button className="btn ghost" onClick={() => openGuide('setup', { step: 5 })}>I don't have one</button>
-              <input ref={file} type="file" accept=".json,application/json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void pick(f); }} />
-            </div>
-          )}
+          {/* Still offered when a key is already here: it may be an old or wrong one (Google says it doesn't recognise the secret), and Settings isn't reachable before an account exists. */}
+          <div className="move-actions">
+            <button className="btn" onClick={() => file.current?.click()}>{configured ? 'Replace it from a backup file' : 'Choose backup file'}</button>
+            <button className="btn ghost" onClick={() => openGuide('setup', { step: 5 })}>{configured ? 'Type a different key' : "I don't have one"}</button>
+            <input ref={file} type="file" accept=".json,application/json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void pick(f); }} />
+          </div>
         </div>
       </li>
       <li>

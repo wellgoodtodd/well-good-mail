@@ -4,6 +4,10 @@ Things noted but not built yet. Newest first. Nothing here is promised for a dat
 
 Finished work is in docs/history.md (newest first). This file keeps what is still open, plus the latest beta.
 
+## Next beta (not built yet)
+
+- New computer, welcome page: when a Google key is already saved (maybe an old or wrong one, so Google says it does not recognise the secret), Moving from another computer now still offers "Replace it from a backup file" and "Type a different key". Before, those buttons hid once any key existed, and Settings › Storage can't be reached before an account exists. Found by Todd on the laptop, 29 Nov.
+
 ## 0.7.5 beta 11 (built 27 Nov 2026)
 
 Test list: `testing-0.7.5-beta11.md`.
