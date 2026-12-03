@@ -12,6 +12,22 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.7.5',
+    date: 'December 2026',
+    highlights: [
+      'AI Drafts: a Replying to button shows the conversation a draft answers, and the sidebar group can be renamed and folded',
+      'Long threads in the editor: earlier emails fold away, with Keep only the latest and Remove, and your signature stays above them',
+      'Out of Office from an AI chat, inside limits you set in AI Connection (who, how long, which words)',
+      'Hub projects as Gmail labels, and wellgoodmail:// links that open a conversation or a day in the calendar',
+    ],
+    more: [
+      "Gentler Gmail syncing that stays inside Google's limits, and settles on a safe speed by itself",
+      'Save email attachments to a folder you choose, for AI apps',
+      'AI Drafts: right-click for Mark as unread, Open in editor, Send now, Send later and Move to group',
+      'A new computer: the welcome page can replace a saved Google key from a backup file',
+    ],
+  },
+  {
     version: '0.7.4',
     date: 'November 2026',
     highlights: [
