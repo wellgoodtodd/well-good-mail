@@ -441,3 +441,8 @@ Agreed with Todd, 16 Nov 2026:
 - Microsoft answers to invitations through the calendar (Graph), not only by email.
 - A Support and ideas card in Settings.
 - Faster New email.
+
+## 0.7.6 beta 1 (in progress)
+
+- Fixed: pressing Enter in a name box (like "Save invoice.pdf as") also opened the picked email in its own window, because the same key press reached the Enter shortcut after the box closed. Enter in any ask box now stops there. To test: Send to a place that renames "Ask each time", press Enter, and check no window opens.
+- Faster: folding a sidebar arrow (such as All Inboxes) redrew the whole window, message list included, because the main window watched every setting. It now watches only the few it shows. Not yet confirmed on Todd's real mail; if it still stalls in the beta, add a timing log. To test: fold and open All Inboxes and the account arrows with a big mailbox open, and check it feels instant.

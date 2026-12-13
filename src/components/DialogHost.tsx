@@ -32,7 +32,7 @@ function LinkDialog({ title, start, confirmLabel }: { title: string; start: stri
     if (h && (!href || href === 'https://')) setHref(h);
   };
   const ok = () => closeDialog(JSON.stringify({ text: text.trim(), href: href.trim() }));
-  const enter = (e: React.KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } };
+  const enter = (e: React.KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); ok(); } };
   return (
     <Dialog
       title={title}
@@ -161,7 +161,7 @@ export function DialogHost() {
           ref={inputRef}
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && ok()}
+          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); ok(); } }}
           style={{ width: '100%', height: 32, border: '1px solid var(--border)', borderRadius: 7, padding: '0 8px', background: 'var(--bg-input)' }}
         />
       )}

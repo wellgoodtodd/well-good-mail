@@ -9,6 +9,7 @@ import { openInvitations, useInvitations } from './components/Invitations';
 import { presetForEmail } from './lib/imapUtil';
 import { useSaves, openSaved, showSaved, clearSaves, markSavesSeen } from './lib/saves';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Icon } from './components/Icon';
 import { Sidebar, useTaskCount, useReminderCount } from './components/Sidebar';
 import { MessageList } from './components/MessageList';
@@ -582,7 +583,11 @@ function MainWindow() {
   const screen = useMail((s) => s.screen);
   const syncing = useMail((s) => s.syncing);
   const online = useMail((s) => s.online);
-  const s = useSettings();
+  // Only the settings this window shows, so folding a sidebar section doesn't redraw the whole window.
+  const s = useSettings(useShallow((st) => ({
+    set: st.set, theme: st.theme, sidebarVisible: st.sidebarVisible, panePosition: st.panePosition, density: st.density,
+    comingUpOpen: st.comingUpOpen, sidebarWidth: st.sidebarWidth, listHeight: st.listHeight, listWidth: st.listWidth,
+  })));
   const themeIsDark = s.theme === 'dark' || (s.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   const update = useUpdates();
   const beta = isBetaVersion(update.currentVersion);
